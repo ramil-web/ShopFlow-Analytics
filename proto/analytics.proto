@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package analytics;
+
+import "google/protobuf/timestamp.proto";
+
+// Генерировать в Go пакет pb внутри proto
+option go_package = "/proto;pb";
+
+service AnalyticsService {
+  rpc GetEventCount(GetEventCountRequest) returns (GetEventCountResponse);
+}
+
+message GetEventCountRequest {
+  string type = 1;
+  google.protobuf.Timestamp since = 2;
+}
+
+message GetEventCountResponse {
+  int64 count = 1;
+}
